@@ -5,32 +5,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090713">
-<title>HoangKun Admin | Quản lý thành viên</title>
+<title>HoangKun Admin | Quản lý đăng ký</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-:root{--bg:#090713;--panel:#151025;--panel2:#1d1531;--purple:#a34cff;--blue:#35caff;--green:#43e5a6;--red:#ff6489;--yellow:#ffd36b;--text:#fff;--muted:#a69bb9;--border:#ffffff12}
+:root{--bg:#090713;--panel:#151025;--purple:#a34cff;--green:#43e5a6;--red:#ff6489;--yellow:#ffd36b;--muted:#a69bb9;--border:#ffffff14}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#281341 0,transparent 38%),var(--bg);color:var(--text);font-family:'Be Vietnam Pro',sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#281341 0,transparent 38%),var(--bg);color:#fff;font-family:'Be Vietnam Pro',sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .app{max-width:1450px;margin:auto;padding:28px 3% 50px}
 header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}
 .brand{display:flex;align-items:center;gap:13px}
 .logo{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#a34cff,#5931d2);font-size:20px}
-h1,h2,h3{font-family:Outfit,sans-serif}
+h1,h2{font-family:Outfit,sans-serif}
 .brand h1{font-size:22px}
 .brand p{margin-top:4px;color:var(--muted);font-size:10px}
-.header-right{display:flex;align-items:center;gap:10px}
-.live{display:flex;align-items:center;gap:7px;color:var(--green);font-size:10px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
 .btn{min-height:41px;padding:0 15px;border:0;border-radius:10px;background:linear-gradient(100deg,#a52cf0,#6740e9,#278fff);color:white;font-size:11px;font-weight:800}
 .btn.secondary{border:1px solid var(--border);background:#ffffff09}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stat{padding:19px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(145deg,#1b1430,#100c1c)}
-.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px}
-.stat-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#a34cff22;color:#c99aff}
-.stat strong{display:block;margin-top:13px;font-family:Outfit,sans-serif;font-size:29px}
+.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.stat strong{display:block;margin-top:13px;font:800 29px Outfit}
+.stat i{color:#c99aff}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;padding:15px;border:1px solid var(--border);border-radius:15px;background:var(--panel)}
 .search{flex:1;min-width:190px;height:43px;padding:0 13px;border:1px solid var(--border);border-radius:9px;outline:0;background:#0b0815;color:white;font-size:11px}
 .search:focus{border-color:var(--purple)}
@@ -38,9 +35,8 @@ select{height:43px;padding:0 12px;border:1px solid var(--border);border-radius:9
 .table-wrap{overflow:auto;border:1px solid var(--border);border-radius:15px;background:#120d20}
 table{width:100%;min-width:850px;border-collapse:collapse}
 th,td{padding:15px 13px;border-bottom:1px solid #ffffff0d;text-align:left;font-size:10px}
-th{color:#bca8d4;background:#1b1430;font-size:9px;letter-spacing:.5px}
+th{color:#bca8d4;background:#1b1430;font-size:9px}
 td{color:#e8def2}
-tbody tr:hover{background:#ffffff06}
 .name{font-weight:800;color:white}
 .muted{display:block;margin-top:5px;color:#9689a9;font-size:9px}
 .status{display:inline-flex;padding:6px 9px;border-radius:20px;font-size:9px;font-weight:800}
@@ -53,6 +49,7 @@ tbody tr:hover{background:#ffffff06}
 .icon-btn.no{color:var(--red)}
 .empty{text-align:center;padding:45px 15px;color:var(--muted);font-size:12px}
 .footer{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:#8e829f;font-size:10px}
+.notice{margin:16px 0;padding:13px 15px;border:1px solid #ffd36b33;border-radius:11px;background:#ffd36b0b;color:#e8d3a0;font-size:10px;line-height:1.7}
 .modal{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:18px;background:#03020bd9;backdrop-filter:blur(8px)}
 .modal.show{display:grid}
 .modal-card{width:min(560px,100%);max-height:90vh;overflow:auto;padding:25px;border:1px solid var(--border);border-radius:19px;background:#171027}
@@ -63,11 +60,8 @@ tbody tr:hover{background:#ffffff06}
 .detail{padding:13px;border:1px solid #ffffff10;border-radius:11px;background:#ffffff05}
 .detail small{display:block;margin-bottom:7px;color:#9c8eaf;font-size:9px}
 .detail div{overflow-wrap:anywhere;color:#fff;font-size:11px;line-height:1.6}
-.detail.wide{grid-column:1/-1}
-.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.notice{margin:16px 0;padding:13px 15px;border:1px solid #ffd36b33;border-radius:11px;background:#ffd36b0b;color:#e8d3a0;font-size:10px;line-height:1.7}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.app{padding:20px 4%}}
-@media(max-width:440px){header{align-items:flex-start;flex-direction:column}.header-right{width:100%;justify-content:space-between}.stat{padding:14px}.stat strong{font-size:24px}.stats{gap:9px}}
+@media(max-width:440px){header{align-items:flex-start;flex-direction:column}.stat{padding:14px}.stat strong{font-size:24px}.stats{gap:9px}}
 </style>
 </head>
 <body>
@@ -77,20 +71,17 @@ tbody tr:hover{background:#ffffff06}
   <div class="logo"><i class="fa-solid fa-crown"></i></div>
   <div><h1>HoangKun Admin</h1><p>COMMUNITY REGISTRATION MANAGEMENT</p></div>
  </div>
- <div class="header-right">
-  <span class="live"><span class="dot"></span> ADMIN PANEL</span>
-  <button class="btn secondary" id="refresh"><i class="fa-solid fa-rotate"></i> Làm mới</button>
- </div>
+ <button class="btn secondary" id="refresh"><i class="fa-solid fa-rotate"></i> Làm mới</button>
 </header>
 
 <section class="stats">
- <div class="stat"><div class="stat-top">TỔNG HỒ SƠ <span class="stat-icon"><i class="fa-solid fa-users"></i></span></div><strong id="total">0</strong></div>
- <div class="stat"><div class="stat-top">CHỜ DUYỆT <span class="stat-icon"><i class="fa-solid fa-clock"></i></span></div><strong id="pending">0</strong></div>
- <div class="stat"><div class="stat-top">ĐÃ DUYỆT <span class="stat-icon"><i class="fa-solid fa-circle-check"></i></span></div><strong id="approved">0</strong></div>
- <div class="stat"><div class="stat-top">TỪ CHỐI <span class="stat-icon"><i class="fa-solid fa-circle-xmark"></i></span></div><strong id="rejected">0</strong></div>
+ <div class="stat"><div class="stat-top">TỔNG HỒ SƠ <i class="fa-solid fa-users"></i></div><strong id="total">0</strong></div>
+ <div class="stat"><div class="stat-top">CHỜ DUYỆT <i class="fa-solid fa-clock"></i></div><strong id="pending">0</strong></div>
+ <div class="stat"><div class="stat-top">ĐÃ DUYỆT <i class="fa-solid fa-circle-check"></i></div><strong id="approved">0</strong></div>
+ <div class="stat"><div class="stat-top">TỪ CHỐI <i class="fa-solid fa-circle-xmark"></i></div><strong id="rejected">0</strong></div>
 </section>
 
-<div class="notice"><i class="fa-solid fa-shield-halved"></i> Trang quản trị không có đăng nhập. Để bảo vệ thông tin người đăng ký, API quản trị phải được giới hạn quyền truy cập ở máy chủ. Không bật quyền đọc Firebase công khai.</div>
+<div class="notice"><i class="fa-solid fa-circle-info"></i> Trang quản lý cần API máy chủ để truy cập dữ liệu Firebase an toàn. Không bật quyền đọc công khai đối với hồ sơ cá nhân.</div>
 
 <section class="toolbar">
  <input class="search" id="search" placeholder="Tìm tên, TikTok, nơi ở...">
@@ -111,7 +102,7 @@ tbody tr:hover{background:#ffffff06}
 <thead><tr><th>THÀNH VIÊN</th><th>LIÊN HỆ</th><th>NGÀY GỬI</th><th>TRẠNG THÁI</th><th>THAO TÁC</th></tr></thead>
 <tbody id="list"></tbody>
 </table>
-<div class="empty" id="empty">Chưa có hồ sơ hoặc chưa kết nối API quản trị.</div>
+<div class="empty" id="empty">Đang chờ kết nối dữ liệu...</div>
 </section>
 <div class="footer"><span id="count">0 hồ sơ</span><span>HOANGKUN COMMUNITY</span></div>
 </main>
@@ -120,180 +111,154 @@ tbody tr:hover{background:#ffffff06}
  <div class="modal-card">
   <div class="modal-head"><h2>Chi tiết hồ sơ</h2><button class="close" id="close"><i class="fa-solid fa-xmark"></i></button></div>
   <div class="detail-grid" id="details"></div>
-  <div class="modal-actions" id="modalActions"></div>
  </div>
 </div>
 
 <script>
 /*
-  API cần được triển khai ở máy chủ.
-  GET    /api/registrations
-  PATCH  /api/registrations/:id  body: {"status":"approved"}
-  DELETE /api/registrations/:id
+ API máy chủ cần cung cấp:
+ GET    /api/registrations
+ PATCH  /api/registrations/:id
+ DELETE /api/registrations/:id
 
-  Không đặt Firebase Admin SDK private key hoặc quyền bí mật trong file này.
+ Dữ liệu mẫu API trả về:
+ [{id,fullname,age,birthday,location,tiktok,purpose,longterm,status,createdAt}]
 */
-const API_BASE = "/api/registrations";
-let records = [];
-let current = null;
+const API_BASE="/api/registrations";
+let records=[];
+const $=id=>document.getElementById(id);
+const safe=v=>v==null?"":String(v);
+const dateText=v=>v?new Date(v).toLocaleString("vi-VN"):"Không rõ";
+const statusText=v=>v==="approved"?"Đã duyệt":v==="rejected"?"Từ chối":"Chờ duyệt";
 
-const $ = id => document.getElementById(id);
-const safe = value => value == null ? "" : String(value);
-const dateText = value => value ? new Date(value).toLocaleString("vi-VN") : "Không rõ";
-const statusText = value => value === "approved" ? "Đã duyệt" : value === "rejected" ? "Từ chối" : "Chờ duyệt";
-
-async function request(url, options = {}) {
- const response = await fetch(url, {
-  ...options,
-  headers: {"Content-Type":"application/json",...(options.headers || {})}
- });
- if (!response.ok) throw new Error("API trả về lỗi " + response.status);
- return response.status === 204 ? null : response.json();
+async function api(url,options={}){
+ const res=await fetch(url,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
+ if(!res.ok)throw new Error("API lỗi "+res.status);
+ return res.status===204?null:res.json();
 }
 
-async function loadData() {
- $("refresh").disabled = true;
- $("empty").textContent = "Đang tải dữ liệu...";
- try {
-  const data = await request(API_BASE);
-  records = Array.isArray(data) ? data : Object.entries(data || {}).map(([id,value]) => ({id,...value}));
+async function loadData(){
+ $("refresh").disabled=true;
+ $("empty").textContent="Đang tải dữ liệu...";
+ try{
+  const data=await api(API_BASE);
+  records=Array.isArray(data)?data:Object.entries(data||{}).map(([id,v])=>({id,...v}));
   render();
- } catch(error) {
-  records = [];
+ }catch(e){
+  records=[];
   render();
-  $("empty").textContent = "Chưa kết nối API. Cần triển khai API quản trị an toàn để tải hồ sơ.";
-  console.error(error);
- } finally {
-  $("refresh").disabled = false;
- }
+  $("empty").textContent="Chưa kết nối API máy chủ. Giao diện đã sẵn sàng, cần hoàn thiện API để tải hồ sơ thật.";
+  console.error(e);
+ }finally{$("refresh").disabled=false}
 }
 
-function render() {
- $("total").textContent = records.length;
- $("pending").textContent = records.filter(x => (x.status || "pending") === "pending").length;
- $("approved").textContent = records.filter(x => x.status === "approved").length;
- $("rejected").textContent = records.filter(x => x.status === "rejected").length;
+function render(){
+ $("total").textContent=records.length;
+ $("pending").textContent=records.filter(x=>(x.status||"pending")==="pending").length;
+ $("approved").textContent=records.filter(x=>x.status==="approved").length;
+ $("rejected").textContent=records.filter(x=>x.status==="rejected").length;
 
- const query = $("search").value.trim().toLowerCase();
- const filter = $("filter").value;
- const sorted = [...records].filter(x => {
-  const status = x.status || "pending";
-  const content = [x.fullname,x.tiktok,x.location,x.purpose].map(safe).join(" ").toLowerCase();
-  return (filter === "all" || status === filter) && content.includes(query);
- }).sort((a,b) => $("sort").value === "new" ? (b.createdAt||0)-(a.createdAt||0) : (a.createdAt||0)-(b.createdAt||0));
+ const q=$("search").value.trim().toLowerCase();
+ const f=$("filter").value;
+ const data=records.filter(x=>{
+  const s=x.status||"pending";
+  const hay=[x.fullname,x.tiktok,x.location,x.purpose].map(safe).join(" ").toLowerCase();
+  return(f==="all"||s===f)&&hay.includes(q);
+ }).sort((a,b)=>$("sort").value==="new"?(b.createdAt||0)-(a.createdAt||0):(a.createdAt||0)-(b.createdAt||0));
 
- const body = $("list");
- body.replaceChildren();
- $("empty").style.display = sorted.length ? "none" : "block";
- $("count").textContent = `${sorted.length} / ${records.length} hồ sơ`;
+ $("list").replaceChildren();
+ $("empty").style.display=data.length?"none":"block";
+ $("count").textContent=`${data.length} / ${records.length} hồ sơ`;
 
- sorted.forEach(item => {
-  const tr = document.createElement("tr");
-  const td = (value,cls="") => {
-   const el = document.createElement("td");
-   if(cls) el.className = cls;
-   el.textContent = value;
-   return el;
-  };
-  const name = td(safe(item.fullname) || "Chưa có tên");
-  name.className = "name";
-  const age = document.createElement("span");
-  age.className = "muted";
-  age.textContent = "Tuổi: " + safe(item.age);
+ data.forEach(x=>{
+  const tr=document.createElement("tr");
+  const name=document.createElement("td");
+  name.className="name";
+  name.textContent=safe(x.fullname)||"Chưa có tên";
+  const age=document.createElement("span");
+  age.className="muted";
+  age.textContent="Tuổi: "+safe(x.age);
   name.append(age);
 
-  const contact = document.createElement("td");
-  const link = document.createElement("a");
-  link.textContent = safe(item.tiktok) || "Không có link";
-  link.href = /^https?:\/\//i.test(safe(item.tiktok)) ? item.tiktok : "#";
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.style.color = "#c99aff";
-  contact.append(link);
+  const contact=document.createElement("td");
+  const a=document.createElement("a");
+  a.textContent=safe(x.tiktok)||"Không có link";
+  a.href=/^https?:\/\//i.test(safe(x.tiktok))?x.tiktok:"#";
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+  a.style.color="#c99aff";
+  contact.append(a);
 
-  const status = document.createElement("td");
-  const badge = document.createElement("span");
-  badge.className = "status " + (item.status || "pending");
-  badge.textContent = statusText(item.status || "pending");
+  const date=document.createElement("td");
+  date.textContent=dateText(x.createdAt);
+  const status=document.createElement("td");
+  const badge=document.createElement("span");
+  badge.className="status "+(x.status||"pending");
+  badge.textContent=statusText(x.status||"pending");
   status.append(badge);
 
-  const actions = document.createElement("td");
-  actions.className = "actions";
-  const make = (icon,title,fn,cls="") => {
-   const b = document.createElement("button");
-   b.className = "icon-btn " + cls;
-   b.title = title;
-   b.innerHTML = `<i class="fa-solid ${icon}"></i>`;
-   b.onclick = fn;
+  const actions=document.createElement("td");
+  actions.className="actions";
+  const btn=(icon,title,fn,cls="")=>{
+   const b=document.createElement("button");
+   b.className="icon-btn "+cls;
+   b.title=title;
+   b.innerHTML=`<i class="fa-solid ${icon}"></i>`;
+   b.onclick=fn;
    return b;
   };
-  actions.append(make("fa-eye","Xem chi tiết",() => showDetail(item)));
-  actions.append(make("fa-check","Duyệt",() => changeStatus(item.id,"approved"),"ok"));
-  actions.append(make("fa-xmark","Từ chối",() => changeStatus(item.id,"rejected"),"no"));
-  actions.append(make("fa-trash","Xóa",() => deleteRecord(item.id),"no"));
-  tr.append(name,contact,td(dateText(item.createdAt)),status,actions);
-  body.append(tr);
+  actions.append(btn("fa-eye","Xem chi tiết",()=>showDetail(x)));
+  actions.append(btn("fa-check","Duyệt",()=>changeStatus(x.id,"approved"),"ok"));
+  actions.append(btn("fa-xmark","Từ chối",()=>changeStatus(x.id,"rejected"),"no"));
+  actions.append(btn("fa-trash","Xóa",()=>deleteRecord(x.id),"no"));
+  tr.append(name,contact,date,status,actions);
+  $("list").append(tr);
  });
 }
 
-async function changeStatus(id,status) {
- try {
-  await request(`${API_BASE}/${encodeURIComponent(id)}`,{method:"PATCH",body:JSON.stringify({status})});
+async function changeStatus(id,status){
+ try{
+  await api(`${API_BASE}/${encodeURIComponent(id)}`,{method:"PATCH",body:JSON.stringify({status})});
   await loadData();
-  if(current) showDetail(records.find(x => x.id === id) || current);
- } catch(error) {
-  alert("Không thể cập nhật hồ sơ: " + error.message);
- }
+ }catch(e){alert("Không thể cập nhật: "+e.message)}
 }
-
-async function deleteRecord(id) {
- if(!confirm("Bạn chắc chắn muốn xóa hồ sơ này?")) return;
- try {
-  await request(`${API_BASE}/${encodeURIComponent(id)}`,{method:"DELETE"});
+async function deleteRecord(id){
+ if(!confirm("Bạn chắc chắn muốn xóa hồ sơ này?"))return;
+ try{
+  await api(`${API_BASE}/${encodeURIComponent(id)}`,{method:"DELETE"});
   $("modal").classList.remove("show");
-  current = null;
   await loadData();
- } catch(error) {
-  alert("Không thể xóa hồ sơ: " + error.message);
- }
+ }catch(e){alert("Không thể xóa: "+e.message)}
 }
-
-function showDetail(item) {
- current = item;
+function showDetail(x){
  $("details").replaceChildren();
- const fields = [
-  ["HỌ VÀ TÊN",item.fullname],
-  ["TUỔI",item.age],
-  ["NGÀY SINH",item.birthday],
-  ["NƠI Ở",item.location],
-  ["TIKTOK",item.tiktok],
-  ["MỤC ĐÍCH THAM GIA",item.purpose],
-  ["THAM GIA LÂU DÀI",item.longterm],
-  ["THỜI GIAN GỬI",dateText(item.createdAt)],
-  ["TRẠNG THÁI",statusText(item.status || "pending")]
+ const fields=[
+  ["HỌ VÀ TÊN",x.fullname],["TUỔI",x.age],
+  ["NGÀY SINH",x.birthday],["NƠI Ở",x.location],
+  ["TIKTOK",x.tiktok],["MỤC ĐÍCH THAM GIA",x.purpose],
+  ["THAM GIA LÂU DÀI",x.longterm],
+  ["THỜI GIAN GỬI",dateText(x.createdAt)],
+  ["TRẠNG THÁI",statusText(x.status||"pending")]
  ];
- fields.forEach(([label,value]) => {
-  const box = document.createElement("div");
-  box.className = "detail";
-  const small = document.createElement("small");
-  small.textContent = label;
-  const content = document.createElement("div");
-  content.textContent = safe(value) || "Chưa cung cấp";
+ fields.forEach(([label,value])=>{
+  const box=document.createElement("div");
+  box.className="detail";
+  const small=document.createElement("small");
+  small.textContent=label;
+  const content=document.createElement("div");
+  content.textContent=safe(value)||"Chưa cung cấp";
   box.append(small,content);
   $("details").append(box);
  });
- $("modalActions").replaceChildren();
  $("modal").classList.add("show");
 }
-
-$("close").onclick = () => $("modal").classList.remove("show");
-$("modal").onclick = e => {if(e.target === $("modal")) $("modal").classList.remove("show")};
-$("refresh").onclick = loadData;
-$("search").oninput = render;
-$("filter").onchange = render;
-$("sort").onchange = render;
-document.addEventListener("keydown",e => {if(e.key === "Escape") $("modal").classList.remove("show")});
-
+$("refresh").onclick=loadData;
+$("search").oninput=render;
+$("filter").onchange=render;
+$("sort").onchange=render;
+$("close").onclick=()=>$("modal").classList.remove("show");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("show")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("show")});
 loadData();
 </script>
 </body>
