@@ -1,1046 +1,300 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#070b18">
-<title>HOANGKUNSTORE | Premium Shopping</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-    
-    <script>
-    if (sessionStorage.getItem("introDone") !== "true") {
-        window.location.replace("intro.html");
-    }
-</script>
-    
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090713">
+<title>HoangKun Admin | Quản lý thành viên</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#090713;--panel:#151025;--panel2:#1d1531;--purple:#a34cff;--blue:#35caff;--green:#43e5a6;--red:#ff6489;--yellow:#ffd36b;--text:#fff;--muted:#a69bb9;--border:#ffffff12}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#281341 0,transparent 38%),var(--bg);color:var(--text);font-family:'Be Vietnam Pro',sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1450px;margin:auto;padding:28px 3% 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#a34cff,#5931d2);font-size:20px}
+h1,h2,h3{font-family:Outfit,sans-serif}
+.brand h1{font-size:22px}
+.brand p{margin-top:4px;color:var(--muted);font-size:10px}
+.header-right{display:flex;align-items:center;gap:10px}
+.live{display:flex;align-items:center;gap:7px;color:var(--green);font-size:10px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.btn{min-height:41px;padding:0 15px;border:0;border-radius:10px;background:linear-gradient(100deg,#a52cf0,#6740e9,#278fff);color:white;font-size:11px;font-weight:800}
+.btn.secondary{border:1px solid var(--border);background:#ffffff09}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{padding:19px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(145deg,#1b1430,#100c1c)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px}
+.stat-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#a34cff22;color:#c99aff}
+.stat strong{display:block;margin-top:13px;font-family:Outfit,sans-serif;font-size:29px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;padding:15px;border:1px solid var(--border);border-radius:15px;background:var(--panel)}
+.search{flex:1;min-width:190px;height:43px;padding:0 13px;border:1px solid var(--border);border-radius:9px;outline:0;background:#0b0815;color:white;font-size:11px}
+.search:focus{border-color:var(--purple)}
+select{height:43px;padding:0 12px;border:1px solid var(--border);border-radius:9px;background:#0b0815;color:white;font-size:11px}
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:15px;background:#120d20}
+table{width:100%;min-width:850px;border-collapse:collapse}
+th,td{padding:15px 13px;border-bottom:1px solid #ffffff0d;text-align:left;font-size:10px}
+th{color:#bca8d4;background:#1b1430;font-size:9px;letter-spacing:.5px}
+td{color:#e8def2}
+tbody tr:hover{background:#ffffff06}
+.name{font-weight:800;color:white}
+.muted{display:block;margin-top:5px;color:#9689a9;font-size:9px}
+.status{display:inline-flex;padding:6px 9px;border-radius:20px;font-size:9px;font-weight:800}
+.pending{color:var(--yellow);background:#ffd36b18}
+.approved{color:var(--green);background:#43e5a618}
+.rejected{color:var(--red);background:#ff648918}
+.actions{display:flex;gap:6px}
+.icon-btn{width:31px;height:31px;border:1px solid var(--border);border-radius:8px;background:#ffffff08;color:#d9c5f1}
+.icon-btn.ok{color:var(--green)}
+.icon-btn.no{color:var(--red)}
+.empty{text-align:center;padding:45px 15px;color:var(--muted);font-size:12px}
+.footer{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:#8e829f;font-size:10px}
+.modal{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:18px;background:#03020bd9;backdrop-filter:blur(8px)}
+.modal.show{display:grid}
+.modal-card{width:min(560px,100%);max-height:90vh;overflow:auto;padding:25px;border:1px solid var(--border);border-radius:19px;background:#171027}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h2{font-size:21px}
+.close{width:34px;height:34px;border:1px solid var(--border);border-radius:50%;background:#ffffff09;color:white}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.detail{padding:13px;border:1px solid #ffffff10;border-radius:11px;background:#ffffff05}
+.detail small{display:block;margin-bottom:7px;color:#9c8eaf;font-size:9px}
+.detail div{overflow-wrap:anywhere;color:#fff;font-size:11px;line-height:1.6}
+.detail.wide{grid-column:1/-1}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.notice{margin:16px 0;padding:13px 15px;border:1px solid #ffd36b33;border-radius:11px;background:#ffd36b0b;color:#e8d3a0;font-size:10px;line-height:1.7}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.app{padding:20px 4%}}
+@media(max-width:440px){header{align-items:flex-start;flex-direction:column}.header-right{width:100%;justify-content:space-between}.stat{padding:14px}.stat strong{font-size:24px}.stats{gap:9px}}
+</style>
 </head>
 <body>
-
-<!-- LOADING -->
-<div id="loader">
-    <div class="loader-box">
-        <div class="loader-logo">HOANGKUN<span>STORE</span></div>
-        <div class="loader-line"><i></i></div>
-    </div>
-</div>
-
-<div id="particles"></div>
-<div class="cursor-glow" id="cursorGlow"></div>
-
-<!-- HEADER -->
-<header class="header" id="header">
-    <div class="topbar">
-        <div class="topbar-left">
-            <span>🚚 Miễn phí vận chuyển đơn từ 500.000₫</span>
-            <span>⚡ Giao hàng nhanh toàn quốc</span>
-        </div>
-        <div class="topbar-right">
-            <span>Hotline: <strong>1900 0000</strong></span>
-            <span>Hỗ trợ 24/7</span>
-        </div>
-    </div>
-
-    <nav class="navbar">
-        <a href="#home" class="logo">
-            <span class="logo-icon">K</span>
-            HOANGKUN<b>STORE</b>
-        </a>
-
-        <ul class="nav-links">
-            <li><a class="active" href="#home">Trang chủ</a></li>
-            <li><a href="#categories">Danh mục</a></li>
-            <li><a href="#products">Sản phẩm</a></li>
-            <li><a href="#sale">Khuyến mãi</a></li>
-            <li><a href="#about">Giới thiệu</a></li>
-        </ul>
-
-        <div class="nav-actions">
-            <button class="icon-btn" id="themeBtn" title="Đổi giao diện">◐</button>
-            <button class="icon-btn" id="searchBtn" title="Tìm kiếm">⌕</button>
-            <button class="icon-btn" id="heartBtn" title="Yêu thích">♡<span class="badge" id="wishCount">0</span></button>
-            <button class="icon-btn" id="cartBtn" title="Giỏ hàng">🛒<span class="badge" id="cartCount">0</span></button>
-            <button class="icon-btn mobile-menu" id="mobileMenu">☰</button>
-        </div>
-    </nav>
+<main class="app">
+<header>
+ <div class="brand">
+  <div class="logo"><i class="fa-solid fa-crown"></i></div>
+  <div><h1>HoangKun Admin</h1><p>COMMUNITY REGISTRATION MANAGEMENT</p></div>
+ </div>
+ <div class="header-right">
+  <span class="live"><span class="dot"></span> ADMIN PANEL</span>
+  <button class="btn secondary" id="refresh"><i class="fa-solid fa-rotate"></i> Làm mới</button>
+ </div>
 </header>
 
-<div class="scroll-progress">
-    <span id="scrollProgressBar"></span>
-</div>
+<section class="stats">
+ <div class="stat"><div class="stat-top">TỔNG HỒ SƠ <span class="stat-icon"><i class="fa-solid fa-users"></i></span></div><strong id="total">0</strong></div>
+ <div class="stat"><div class="stat-top">CHỜ DUYỆT <span class="stat-icon"><i class="fa-solid fa-clock"></i></span></div><strong id="pending">0</strong></div>
+ <div class="stat"><div class="stat-top">ĐÃ DUYỆT <span class="stat-icon"><i class="fa-solid fa-circle-check"></i></span></div><strong id="approved">0</strong></div>
+ <div class="stat"><div class="stat-top">TỪ CHỐI <span class="stat-icon"><i class="fa-solid fa-circle-xmark"></i></span></div><strong id="rejected">0</strong></div>
+</section>
 
-<!-- MAIN CONTENT -->
-<main>
-    <!-- HERO -->
-    <section class="hero" id="home">
-        <div class="hero-inner">
-            <div class="hero-content reveal">
-                <div class="hero-tag"><span class="live-dot"></span> PREMIUM SHOPPING EXPERIENCE 2026</div>
-                <h1>Mua sắm theo <span>cách của tương lai.</span></h1>
-                <p>Khám phá không gian thương mại điện tử hiện đại với sản phẩm chất lượng, trải nghiệm tương tác 3D, hiệu ứng chuyển động mượt mà và mua sắm nhanh chóng.</p>
+<div class="notice"><i class="fa-solid fa-shield-halved"></i> Trang quản trị không có đăng nhập. Để bảo vệ thông tin người đăng ký, API quản trị phải được giới hạn quyền truy cập ở máy chủ. Không bật quyền đọc Firebase công khai.</div>
 
-                <div class="hero-buttons">
-                    <a href="#products" class="btn btn-primary">Khám phá sản phẩm <span>→</span></a>
-                    <button class="btn btn-dark" id="openIntro">▶ Xem giới thiệu</button>
-                </div>
+<section class="toolbar">
+ <input class="search" id="search" placeholder="Tìm tên, TikTok, nơi ở...">
+ <select id="filter">
+  <option value="all">Tất cả trạng thái</option>
+  <option value="pending">Chờ duyệt</option>
+  <option value="approved">Đã duyệt</option>
+  <option value="rejected">Từ chối</option>
+ </select>
+ <select id="sort">
+  <option value="new">Mới nhất</option>
+  <option value="old">Cũ nhất</option>
+ </select>
+</section>
 
-                <div class="hero-stats">
-                    <div class="hero-stat"><strong class="counter" data-target="12000">0</strong><span>Khách hàng</span></div>
-                    <div class="hero-stat"><strong class="counter" data-target="850">0</strong><span>Sản phẩm</span></div>
-                    <div class="hero-stat"><strong class="counter" data-target="99">0</strong><span>% Hài lòng</span></div>
-                </div>
-            </div>
-
-            <div class="hero-visual reveal">
-                <div class="orbit"></div>
-                <div class="orbit two"></div>
-
-                <div class="float-card one">
-                    <b>🔥 Flash Deal</b>
-                    <span>Giảm đến 50% hôm nay</span>
-                </div>
-
-                <div class="product-stage">
-                    <div class="phone">
-                        <div class="phone-screen">
-                            <div class="screen-card">
-                                <small>HOANGKUN STORE</small>
-                                <h3>Future<br>Shopping</h3>
-                                <div class="screen-bar"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="float-card two">
-                    <b>★★★★★ 4.9/5</b>
-                    <span>Hơn 10.000 đánh giá</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- BRANDS -->
-    <section class="brands">
-        <div class="brand-track">
-            <span>APPLE</span><span>SAMSUNG</span><span>SONY</span><span>NIKE</span><span>ADIDAS</span><span>ASUS</span><span>LOGITECH</span><span>APPLE</span><span>SAMSUNG</span><span>SONY</span><span>NIKE</span><span>ADIDAS</span><span>ASUS</span><span>LOGITECH</span>
-        </div>
-    </section>
-
-    <!-- CATEGORIES -->
-    <section class="section" id="categories">
-        <div class="section-head reveal">
-            <div>
-                <div class="eyebrow">KHÁM PHÁ DANH MỤC</div>
-                <h2 class="section-title">Mọi thứ bạn cần, tại một nơi.</h2>
-            </div>
-            <p class="section-desc">Lựa chọn nhanh danh mục yêu thích và bắt đầu trải nghiệm mua sắm hiện đại.</p>
-        </div>
-
-        <div class="category-grid">
-            <a href="#products" class="category reveal"><small>01</small><h3>Công nghệ</h3><span>248 sản phẩm →</span><div class="emoji">📱</div></a>
-            <a href="#products" class="category reveal"><small>02</small><h3>Gaming</h3><span>126 sản phẩm →</span><div class="emoji">🎮</div></a>
-            <a href="#products" class="category reveal"><small>03</small><h3>Thời trang</h3><span>315 sản phẩm →</span><div class="emoji">👟</div></a>
-            <a href="#products" class="category reveal"><small>04</small><h3>Âm thanh</h3><span>94 sản phẩm →</span><div class="emoji">🎧</div></a>
-            <a href="#products" class="category reveal"><small>05</small><h3>Phụ kiện</h3><span>167 sản phẩm →</span><div class="emoji">⌚</div></a>
-        </div>
-    </section>
-
-    <!-- PRODUCTS -->
-    <section class="section" id="products">
-        <div class="section-head reveal">
-            <div>
-                <div class="eyebrow">SẢN PHẨM NỔI BẬT</div>
-                <h2 class="section-title">Được yêu thích nhất.</h2>
-            </div>
-            <button class="btn btn-dark" id="showAllProducts">Xem tất cả →</button>
-        </div>
-
-        <div class="products" id="productGrid">
-            <article class="product-card reveal" data-id="1" data-name="Galaxy Ultra X" data-price="24990000">
-                <div class="product-image">
-                    <span class="sale-tag">-20%</span>
-                    <button class="icon-btn product-heart">♡</button>
-                    <div class="product-art">📱</div>
-                </div>
-                <div class="product-info">
-                    <span class="product-category">SMARTPHONE</span>
-                    <h3 class="product-name">Galaxy Ultra X Pro</h3>
-                    <div class="rating">★★★★★ <em>(128)</em></div>
-                    <div class="product-bottom">
-                        <div class="price"><strong>24.990.000₫</strong><del>29.990.000₫</del></div>
-                        <button class="add-cart">+</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card reveal" data-id="2" data-name="Tai nghe Air Sound Pro" data-price="3490000">
-                <div class="product-image">
-                    <span class="sale-tag">HOT</span>
-                    <button class="icon-btn product-heart">♡</button>
-                    <div class="product-art">🎧</div>
-                </div>
-                <div class="product-info">
-                    <span class="product-category">AUDIO</span>
-                    <h3 class="product-name">Air Sound Pro Max</h3>
-                    <div class="rating">★★★★★ <em>(245)</em></div>
-                    <div class="product-bottom">
-                        <div class="price"><strong>3.490.000₫</strong></div>
-                        <button class="add-cart">+</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card reveal" data-id="3" data-name="Gaming Laptop RGB" data-price="32990000">
-                <div class="product-image">
-                    <span class="sale-tag">NEW</span>
-                    <button class="icon-btn product-heart">♡</button>
-                    <div class="product-art">💻</div>
-                </div>
-                <div class="product-info">
-                    <span class="product-category">GAMING</span>
-                    <h3 class="product-name">Gaming Laptop RGB X</h3>
-                    <div class="rating">★★★★★ <em>(89)</em></div>
-                    <div class="product-bottom">
-                        <div class="price"><strong>32.990.000₫</strong></div>
-                        <button class="add-cart">+</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card reveal" data-id="4" data-name="Smart Watch Infinity" data-price="4990000">
-                <div class="product-image">
-                    <span class="sale-tag">-15%</span>
-                    <button class="icon-btn product-heart">♡</button>
-                    <div class="product-art">⌚</div>
-                </div>
-                <div class="product-info">
-                    <span class="product-category">WEARABLE</span>
-                    <h3 class="product-name">Smart Watch Infinity</h3>
-                    <div class="rating">★★★★★ <em>(310)</em></div>
-                    <div class="product-bottom">
-                        <div class="price"><strong>4.990.000₫</strong><del>5.890.000₫</del></div>
-                        <button class="add-cart">+</button>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- FLASH SALE BANNER -->
-    <section class="section" id="sale">
-        <div class="flash-sale reveal">
-            <div class="flash-inner">
-                <div>
-                    <div class="eyebrow">⚡ FLASH SALE ĐANG DIỄN RA</div>
-                    <h2 class="section-title">Ưu đãi kết thúc sau:</h2>
-                    <div class="countdown" style="margin-top:20px">
-                        <div class="time-box"><b id="hours">12</b><span>GIỜ</span></div>
-                        <div class="time-box"><b id="minutes">45</b><span>PHÚT</span></div>
-                        <div class="time-box"><b id="seconds">30</b><span>GIÂY</span></div>
-                    </div>
-                </div>
-                <a href="#products" class="btn btn-primary">Mua ngay →</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- NEW FLASH SALE GRID -->
-    <section class="section flash-sale-section" id="flashSale">
-        <div class="flash-sale-head reveal">
-            <div>
-                <span class="eyebrow">⚡ DEAL GIỚI HẠN</span>
-                <h2>Flash <span>Sale</span> hôm nay</h2>
-                <p>Nhanh tay trước khi ưu đãi kết thúc.</p>
-            </div>
-            <div class="countdown-box">
-                <div class="countdown-item"><b id="flashHours">00</b><span>GIỜ</span></div>
-                <i>:</i>
-                <div class="countdown-item"><b id="flashMinutes">00</b><span>PHÚT</span></div>
-                <i>:</i>
-                <div class="countdown-item"><b id="flashSeconds">00</b><span>GIÂY</span></div>
-            </div>
-        </div>
-        <div class="flash-products" id="flashProducts"></div>
-    </section>
-
-    <!-- DISCOVER / FILTER -->
-    <section class="store-extra section" id="discover">
-        <div class="section-heading reveal">
-            <div>
-                <span class="eyebrow">KHÁM PHÁ THÔNG MINH</span>
-                <h2 class="section-title">Tìm đúng sản phẩm <span>bạn cần</span></h2>
-            </div>
-        </div>
-
-        <div class="filter-box reveal">
-            <div class="filter-search">
-                <span>⌕</span>
-                <input type="text" id="productFilterInput" placeholder="Tìm kiếm trong cửa hàng...">
-            </div>
-
-            <select id="categoryFilter">
-                <option value="all">Tất cả danh mục</option>
-                <option value="SMARTPHONE">Điện thoại</option>
-                <option value="AUDIO">Âm thanh</option>
-                <option value="GAMING">Gaming</option>
-                <option value="WEARABLE">Thiết bị đeo</option>
-                <option value="ACCESSORY">Phụ kiện</option>
-                <option value="FASHION">Thời trang</option>
-            </select>
-
-            <select id="priceFilter">
-                <option value="all">Tất cả mức giá</option>
-                <option value="under-2m">Dưới 2 triệu</option>
-                <option value="2m-5m">2 - 5 triệu</option>
-                <option value="5m-20m">5 - 20 triệu</option>
-                <option value="over-20m">Trên 20 triệu</option>
-            </select>
-
-            <button class="btn filter-reset" id="resetFilter">↻ Đặt lại</button>
-        </div>
-
-        <div class="filter-result-info reveal">
-            <span id="filterResultText">Đang hiển thị tất cả sản phẩm</span>
-        </div>
-    </section>
-
-    <!-- VOUCHERS -->
-    <section class="voucher-section section">
-        <div class="section-heading reveal">
-            <div>
-                <span class="eyebrow">ƯU ĐÃI ĐỘC QUYỀN</span>
-                <h2 class="section-title">Voucher <span>siêu hấp dẫn</span></h2>
-            </div>
-        </div>
-
-        <div class="voucher-grid">
-            <article class="voucher-card reveal">
-                <div class="voucher-percent">10<span>%</span></div>
-                <div class="voucher-info">
-                    <span>THÀNH VIÊN MỚI</span>
-                    <h3>Giảm tối đa 500.000₫</h3>
-                    <p>Đơn hàng từ 2.000.000₫</p>
-                    <div class="voucher-code">
-                        <b>WELCOME10</b>
-                        <button onclick="copyVoucher('WELCOME10')">Sao chép</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="voucher-card reveal">
-                <div class="voucher-percent">15<span>%</span></div>
-                <div class="voucher-info">
-                    <span>FLASH SALE</span>
-                    <h3>Giảm tối đa 1.000.000₫</h3>
-                    <p>Áp dụng sản phẩm được chọn</p>
-                    <div class="voucher-code">
-                        <b>FLASH15</b>
-                        <button onclick="copyVoucher('FLASH15')">Sao chép</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="voucher-card reveal">
-                <div class="voucher-percent">FREE</div>
-                <div class="voucher-info">
-                    <span>VẬN CHUYỂN</span>
-                    <h3>Miễn phí giao hàng</h3>
-                    <p>Cho đơn hàng từ 500.000₫</p>
-                    <div class="voucher-code">
-                        <b>FREESHIP</b>
-                        <button onclick="copyVoucher('FREESHIP')">Sao chép</button>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- LUCKY WHEEL -->
-    <section class="section lucky-section" id="lucky">
-        <div class="lucky-wrap reveal">
-            <div class="lucky-info">
-                <span class="eyebrow">🎁 ƯU ĐÃI BẤT NGỜ</span>
-                <h2>Vòng quay <span>may mắn</span></h2>
-                <p>Thử vận may của bạn và nhận voucher giảm giá độc quyền từ HOANGKUN STORE.</p>
-                <div class="lucky-prizes">
-                    <span>🎁 5%</span>
-                    <span>⚡ 10%</span>
-                    <span>🔥 15%</span>
-                    <span>🚚 FREESHIP</span>
-                </div>
-                <button class="btn btn-primary" id="openLuckyWheel">🎡 Quay ngay</button>
-            </div>
-            <div class="lucky-preview">
-                <div class="preview-wheel">
-                    <div>🎁</div><div>10%</div><div>🔥</div><div>15%</div>
-                    <div>🚚</div><div>5%</div>
-                </div>
-                <div class="preview-pointer">▼</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-        <div class="section-head reveal">
-            <div>
-                <div class="eyebrow">VỀ HOANGKUN STORE</div>
-                <h2 class="section-title">Không chỉ là một cửa hàng.</h2>
-            </div>
-            <p class="section-desc">Một trải nghiệm mua sắm mới, nơi thiết kế, công nghệ và tương tác được kết hợp trong cùng một website.</p>
-        </div>
-
-        <div class="about-grid reveal">
-            <div class="about-visual">
-                <div class="about-glow"></div>
-                <div class="about-box about-main">
-                    <span>🚀</span>
-                    <b>SHOPPING 4.0</b>
-                    <small>Trải nghiệm hiện đại</small>
-                </div>
-                <div class="about-box about-small one">⚡ Nhanh chóng</div>
-                <div class="about-box about-small two">🔒 An toàn</div>
-            </div>
-
-            <div class="about-content">
-                <div class="about-list">
-                    <div class="about-item">
-                        <div class="about-icon">✦</div>
-                        <div>
-                            <h3>Thiết kế hiện đại</h3>
-                            <p>Giao diện đẹp mắt, chuyển động mượt mà và tối ưu trên mọi thiết bị.</p>
-                        </div>
-                    </div>
-                    <div class="about-item">
-                        <div class="about-icon">⚡</div>
-                        <div>
-                            <h3>Mua sắm nhanh chóng</h3>
-                            <p>Tìm kiếm, yêu thích, thêm giỏ hàng và thanh toán chỉ trong vài thao tác.</p>
-                        </div>
-                    </div>
-                    <div class="about-item">
-                        <div class="about-icon">🛡</div>
-                        <div>
-                            <h3>Tài khoản cá nhân</h3>
-                            <p>Đăng ký, đăng nhập và lưu dữ liệu mua sắm trực tiếp trên trình duyệt.</p>
-                        </div>
-                    </div>
-                </div>
-                <button class="btn btn-primary" id="aboutBtn">Khám phá thêm →</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- FEATURES -->
-    <section class="section">
-        <div class="section-head reveal">
-            <div>
-                <div class="eyebrow">TẠI SAO CHỌN CHÚNG TÔI</div>
-                <h2 class="section-title">Mua sắm thông minh hơn.</h2>
-            </div>
-        </div>
-
-        <div class="feature-grid">
-            <div class="feature-card reveal">
-                <div class="feature-icon">🚚</div>
-                <h3>Giao hàng nhanh</h3>
-                <p>Hệ thống theo dõi đơn hàng và cập nhật trạng thái mua sắm.</p>
-            </div>
-            <div class="feature-card reveal">
-                <div class="feature-icon">🔐</div>
-                <h3>Bảo mật dữ liệu</h3>
-                <p>Thông tin tài khoản được lưu trữ an toàn trong phiên bản demo.</p>
-            </div>
-            <div class="feature-card reveal">
-                <div class="feature-card reveal">
-                    <div class="feature-icon">💎</div>
-                    <h3>Sản phẩm chất lượng</h3>
-                    <p>Lựa chọn sản phẩm nổi bật với giao diện xem và tương tác trực quan.</p>
-                </div>
-            </div>
-            <div class="feature-card reveal">
-                <div class="feature-icon">💬</div>
-                <h3>Hỗ trợ 24/7</h3>
-                <p>Hệ thống thông báo và hỗ trợ khách hàng nhanh chóng.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- TESTIMONIALS -->
-    <section class="section">
-        <div class="section-head reveal">
-            <div>
-                <div class="eyebrow">KHÁCH HÀNG NÓI GÌ</div>
-                <h2 class="section-title">Hơn 12.000 khách hàng tin tưởng.</h2>
-            </div>
-            <div class="slider-buttons">
-                <button class="icon-btn" id="reviewPrev">←</button>
-                <button class="icon-btn" id="reviewNext">→</button>
-            </div>
-        </div>
-
-        <div class="review-slider" id="reviewSlider">
-            <article class="review-card reveal">
-                <div class="review-stars">★★★★★</div>
-                <p>"Giao diện cực kỳ đẹp, thao tác nhanh và cảm giác mua sắm rất hiện đại."</p>
-                <div class="review-user">
-                    <div class="avatar">H</div>
-                    <div><b>Hoàng Nguyễn</b><span>Khách hàng Premium</span></div>
-                </div>
-            </article>
-
-            <article class="review-card reveal">
-                <div class="review-stars">★★★★★</div>
-                <p>"Tôi rất thích hiệu ứng và cách hiển thị sản phẩm, nhìn chuyên nghiệp hơn nhiều."</p>
-                <div class="review-user">
-                    <div class="avatar">M</div>
-                    <div><b>Minh Anh</b><span>Khách hàng thân thiết</span></div>
-                </div>
-            </article>
-
-            <article class="review-card reveal">
-                <div class="review-stars">★★★★★</div>
-                <p>"Tìm kiếm sản phẩm và thêm vào giỏ hàng rất tiện, giao diện điện thoại cũng đẹp."</p>
-                <div class="review-user">
-                    <div class="avatar">T</div>
-                    <div><b>Tuấn Trần</b><span>Khách hàng mới</span></div>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- RECENT PRODUCTS -->
-    <section class="section recent-section" id="recentSection">
-        <div class="section-head reveal">
-            <div>
-                <span class="eyebrow">LỊCH SỬ KHÁM PHÁ</span>
-                <h2>Sản phẩm <span>bạn vừa xem</span></h2>
-            </div>
-            <button class="text-action" id="clearRecent">Xóa lịch sử</button>
-        </div>
-
-        <div class="recent-grid" id="recentProducts">
-            <div class="recent-empty">
-                👀 Hãy xem sản phẩm để lịch sử xuất hiện tại đây.
-            </div>
-        </div>
-    </section>
-
-    <!-- NEWSLETTER -->
-    <section class="section">
-        <div class="newsletter reveal">
-            <div class="newsletter-glow one"></div>
-            <div class="newsletter-glow two"></div>
-            <div class="newsletter-content">
-                <div class="eyebrow">NHẬN ƯU ĐÃI MỚI NHẤT</div>
-                <h2>Đừng bỏ lỡ những deal hấp dẫn.</h2>
-                <p>Đăng ký email để nhận thông tin khuyến mãi và sản phẩm mới.</p>
-                <form id="newsletterForm" class="newsletter-form">
-                    <input type="email" id="newsletterEmail" placeholder="Nhập địa chỉ email của bạn">
-                    <button class="btn btn-primary">Đăng ký ngay →</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="#home" class="logo">
-                    <span class="logo-icon">K</span>
-                    HOANGKUN<b>STORE</b>
-                </a>
-                <p>Nền tảng thương mại điện tử với thiết kế hiện đại, hiệu ứng đẹp và trải nghiệm mua sắm trực quan.</p>
-                <div class="socials">
-                    <button>f</button>
-                    <button>◎</button>
-                    <button>▶</button>
-                    <button>𝕏</button>
-                </div>
-            </div>
-
-            <div class="footer-col">
-                <h4>Mua sắm</h4>
-                <a href="#products">Sản phẩm</a>
-                <a href="#categories">Danh mục</a>
-                <a href="#sale">Khuyến mãi</a>
-                <a href="#" class="openAuth">Tài khoản</a>
-            </div>
-
-            <div class="footer-col">
-                <h4>Hỗ trợ</h4>
-                <a href="#">Trung tâm hỗ trợ</a>
-                <a href="#">Chính sách bảo hành</a>
-                <a href="#">Vận chuyển</a>
-                <a href="#">Đổi trả sản phẩm</a>
-            </div>
-
-            <div class="footer-col">
-                <h4>Liên hệ</h4>
-                <a href="#">📍 Việt Nam</a>
-                <a href="#">📞 1900 0000</a>
-                <a href="#">✉ hello@hoangkun.store</a>
-                <a href="#">🕒 Hỗ trợ 24/7</a>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <span>© 2026 HOANGKUN STORE. All rights reserved.</span>
-            <span>Made with ✦ Premium Experience</span>
-        </div>
-    </footer>
+<section class="table-wrap">
+<table>
+<thead><tr><th>THÀNH VIÊN</th><th>LIÊN HỆ</th><th>NGÀY GỬI</th><th>TRẠNG THÁI</th><th>THAO TÁC</th></tr></thead>
+<tbody id="list"></tbody>
+</table>
+<div class="empty" id="empty">Chưa có hồ sơ hoặc chưa kết nối API quản trị.</div>
+</section>
+<div class="footer"><span id="count">0 hồ sơ</span><span>HOANGKUN COMMUNITY</span></div>
 </main>
-<!-- ================= END MAIN CONTENT ================= -->
 
-<!-- SEARCH MODAL -->
-<div class="modal" id="searchModal">
-    <div class="modal-box search-modal-box">
-        <button class="modal-close" data-close="searchModal">×</button>
-        <div class="modal-title">
-            <div class="eyebrow">TÌM KIẾM THÔNG MINH</div>
-            <h2>Tìm sản phẩm bạn muốn.</h2>
-        </div>
-        <div class="search-large">
-            <span>⌕</span>
-            <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm...">
-        </div>
-        <div id="searchResults" class="search-results">
-            <p class="empty-text">Nhập tên sản phẩm để bắt đầu tìm kiếm.</p>
-        </div>
-    </div>
+<div class="modal" id="modal">
+ <div class="modal-card">
+  <div class="modal-head"><h2>Chi tiết hồ sơ</h2><button class="close" id="close"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="detail-grid" id="details"></div>
+  <div class="modal-actions" id="modalActions"></div>
+ </div>
 </div>
 
-<!-- AUTH MODAL -->
-<div class="modal" id="authModal">
-    <div class="modal-box auth-box">
-        <button class="modal-close" data-close="authModal">×</button>
+<script>
+/*
+  API cần được triển khai ở máy chủ.
+  GET    /api/registrations
+  PATCH  /api/registrations/:id  body: {"status":"approved"}
+  DELETE /api/registrations/:id
 
-        <!-- LOGIN -->
-        <div class="auth-panel active" id="loginPanel">
-            <div class="auth-head">
-                <div class="auth-logo">K</div>
-                <div>
-                    <h2>Chào mừng trở lại!</h2>
-                    <p>Đăng nhập để tiếp tục mua sắm.</p>
-                </div>
-            </div>
+  Không đặt Firebase Admin SDK private key hoặc quyền bí mật trong file này.
+*/
+const API_BASE = "/api/registrations";
+let records = [];
+let current = null;
 
-            <form id="loginForm" class="auth-form">
-                <label>Email hoặc số điện thoại</label>
-                <div class="input-wrap">
-                    <span>✉</span>
-                    <input type="text" id="loginUser" placeholder="Email hoặc số điện thoại" required>
-                </div>
+const $ = id => document.getElementById(id);
+const safe = value => value == null ? "" : String(value);
+const dateText = value => value ? new Date(value).toLocaleString("vi-VN") : "Không rõ";
+const statusText = value => value === "approved" ? "Đã duyệt" : value === "rejected" ? "Từ chối" : "Chờ duyệt";
 
-                <label>Mật khẩu</label>
-                <div class="input-wrap password-wrap">
-                    <span>🔒</span>
-                    <input type="password" id="loginPass" placeholder="Nhập mật khẩu" required>
-                    <button type="button" class="show-pass">◉</button>
-                </div>
+async function request(url, options = {}) {
+ const response = await fetch(url, {
+  ...options,
+  headers: {"Content-Type":"application/json",...(options.headers || {})}
+ });
+ if (!response.ok) throw new Error("API trả về lỗi " + response.status);
+ return response.status === 204 ? null : response.json();
+}
 
-                <div class="auth-options">
-                    <label class="check-label"><input type="checkbox" id="rememberMe"> <span>Ghi nhớ đăng nhập</span></label>
-                    <button type="button" class="text-btn" id="forgotLink">Quên mật khẩu?</button>
-                </div>
+async function loadData() {
+ $("refresh").disabled = true;
+ $("empty").textContent = "Đang tải dữ liệu...";
+ try {
+  const data = await request(API_BASE);
+  records = Array.isArray(data) ? data : Object.entries(data || {}).map(([id,value]) => ({id,...value}));
+  render();
+ } catch(error) {
+  records = [];
+  render();
+  $("empty").textContent = "Chưa kết nối API. Cần triển khai API quản trị an toàn để tải hồ sơ.";
+  console.error(error);
+ } finally {
+  $("refresh").disabled = false;
+ }
+}
 
-                <button class="btn btn-primary auth-submit" type="submit">Đăng nhập →</button>
-            </form>
+function render() {
+ $("total").textContent = records.length;
+ $("pending").textContent = records.filter(x => (x.status || "pending") === "pending").length;
+ $("approved").textContent = records.filter(x => x.status === "approved").length;
+ $("rejected").textContent = records.filter(x => x.status === "rejected").length;
 
-            <div class="auth-divider"><span>HOẶC</span></div>
+ const query = $("search").value.trim().toLowerCase();
+ const filter = $("filter").value;
+ const sorted = [...records].filter(x => {
+  const status = x.status || "pending";
+  const content = [x.fullname,x.tiktok,x.location,x.purpose].map(safe).join(" ").toLowerCase();
+  return (filter === "all" || status === filter) && content.includes(query);
+ }).sort((a,b) => $("sort").value === "new" ? (b.createdAt||0)-(a.createdAt||0) : (a.createdAt||0)-(b.createdAt||0));
 
-            <div class="social-login">
-                <button type="button">G Google</button>
-                <button type="button">● Facebook</button>
-            </div>
+ const body = $("list");
+ body.replaceChildren();
+ $("empty").style.display = sorted.length ? "none" : "block";
+ $("count").textContent = `${sorted.length} / ${records.length} hồ sơ`;
 
-            <p class="auth-switch">Chưa có tài khoản? <button type="button" id="goRegister">Đăng ký ngay</button></p>
-        </div>
+ sorted.forEach(item => {
+  const tr = document.createElement("tr");
+  const td = (value,cls="") => {
+   const el = document.createElement("td");
+   if(cls) el.className = cls;
+   el.textContent = value;
+   return el;
+  };
+  const name = td(safe(item.fullname) || "Chưa có tên");
+  name.className = "name";
+  const age = document.createElement("span");
+  age.className = "muted";
+  age.textContent = "Tuổi: " + safe(item.age);
+  name.append(age);
 
-        <!-- REGISTER -->
-        <div class="auth-panel" id="registerPanel">
-            <div class="auth-head">
-                <div class="auth-logo">K</div>
-                <div>
-                    <h2>Tạo tài khoản mới</h2>
-                    <p>Chỉ mất vài giây để bắt đầu.</p>
-                </div>
-            </div>
+  const contact = document.createElement("td");
+  const link = document.createElement("a");
+  link.textContent = safe(item.tiktok) || "Không có link";
+  link.href = /^https?:\/\//i.test(safe(item.tiktok)) ? item.tiktok : "#";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.style.color = "#c99aff";
+  contact.append(link);
 
-            <form id="registerForm" class="auth-form">
-                <label>Họ và tên</label>
-                <div class="input-wrap">
-                    <span>👤</span>
-                    <input type="text" id="regName" placeholder="Nhập họ và tên" required>
-                </div>
+  const status = document.createElement("td");
+  const badge = document.createElement("span");
+  badge.className = "status " + (item.status || "pending");
+  badge.textContent = statusText(item.status || "pending");
+  status.append(badge);
 
-                <label>Email</label>
-                <div class="input-wrap">
-                    <span>✉</span>
-                    <input type="email" id="regEmail" placeholder="example@gmail.com" required>
-                </div>
+  const actions = document.createElement("td");
+  actions.className = "actions";
+  const make = (icon,title,fn,cls="") => {
+   const b = document.createElement("button");
+   b.className = "icon-btn " + cls;
+   b.title = title;
+   b.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+   b.onclick = fn;
+   return b;
+  };
+  actions.append(make("fa-eye","Xem chi tiết",() => showDetail(item)));
+  actions.append(make("fa-check","Duyệt",() => changeStatus(item.id,"approved"),"ok"));
+  actions.append(make("fa-xmark","Từ chối",() => changeStatus(item.id,"rejected"),"no"));
+  actions.append(make("fa-trash","Xóa",() => deleteRecord(item.id),"no"));
+  tr.append(name,contact,td(dateText(item.createdAt)),status,actions);
+  body.append(tr);
+ });
+}
 
-                <label>Số điện thoại</label>
-                <div class="input-wrap">
-                    <span>📱</span>
-                    <input type="tel" id="regPhone" placeholder="Nhập số điện thoại">
-                </div>
+async function changeStatus(id,status) {
+ try {
+  await request(`${API_BASE}/${encodeURIComponent(id)}`,{method:"PATCH",body:JSON.stringify({status})});
+  await loadData();
+  if(current) showDetail(records.find(x => x.id === id) || current);
+ } catch(error) {
+  alert("Không thể cập nhật hồ sơ: " + error.message);
+ }
+}
 
-                <label>Mật khẩu</label>
-                <div class="input-wrap password-wrap">
-                    <span>🔒</span>
-                    <input type="password" id="regPass" placeholder="Tối thiểu 6 ký tự" minlength="6" required>
-                    <button type="button" class="show-pass">◉</button>
-                </div>
+async function deleteRecord(id) {
+ if(!confirm("Bạn chắc chắn muốn xóa hồ sơ này?")) return;
+ try {
+  await request(`${API_BASE}/${encodeURIComponent(id)}`,{method:"DELETE"});
+  $("modal").classList.remove("show");
+  current = null;
+  await loadData();
+ } catch(error) {
+  alert("Không thể xóa hồ sơ: " + error.message);
+ }
+}
 
-                <label class="check-label terms"><input type="checkbox" id="acceptTerms" required> <span>Tôi đồng ý với điều khoản sử dụng.</span></label>
-                <button class="btn btn-primary auth-submit" type="submit">Tạo tài khoản →</button>
-            </form>
+function showDetail(item) {
+ current = item;
+ $("details").replaceChildren();
+ const fields = [
+  ["HỌ VÀ TÊN",item.fullname],
+  ["TUỔI",item.age],
+  ["NGÀY SINH",item.birthday],
+  ["NƠI Ở",item.location],
+  ["TIKTOK",item.tiktok],
+  ["MỤC ĐÍCH THAM GIA",item.purpose],
+  ["THAM GIA LÂU DÀI",item.longterm],
+  ["THỜI GIAN GỬI",dateText(item.createdAt)],
+  ["TRẠNG THÁI",statusText(item.status || "pending")]
+ ];
+ fields.forEach(([label,value]) => {
+  const box = document.createElement("div");
+  box.className = "detail";
+  const small = document.createElement("small");
+  small.textContent = label;
+  const content = document.createElement("div");
+  content.textContent = safe(value) || "Chưa cung cấp";
+  box.append(small,content);
+  $("details").append(box);
+ });
+ $("modalActions").replaceChildren();
+ $("modal").classList.add("show");
+}
 
-            <p class="auth-switch">Đã có tài khoản? <button type="button" id="goLogin">Đăng nhập</button></p>
-        </div>
+$("close").onclick = () => $("modal").classList.remove("show");
+$("modal").onclick = e => {if(e.target === $("modal")) $("modal").classList.remove("show")};
+$("refresh").onclick = loadData;
+$("search").oninput = render;
+$("filter").onchange = render;
+$("sort").onchange = render;
+document.addEventListener("keydown",e => {if(e.key === "Escape") $("modal").classList.remove("show")});
 
-        <!-- FORGOT PASSWORD -->
-        <div class="auth-panel" id="forgotPanel">
-            <div class="auth-head">
-                <div class="auth-logo">?</div>
-                <div>
-                    <h2>Quên mật khẩu?</h2>
-                    <p>Nhập email để mô phỏng gửi hướng dẫn khôi phục.</p>
-                </div>
-            </div>
-
-            <form id="forgotForm" class="auth-form">
-                <label>Email tài khoản</label>
-                <div class="input-wrap">
-                    <span>✉</span>
-                    <input type="email" id="forgotEmail" placeholder="example@gmail.com" required>
-                </div>
-                <button class="btn btn-primary auth-submit" type="submit">Gửi yêu cầu →</button>
-            </form>
-
-            <p class="auth-switch"><button type="button" id="backLogin">← Quay lại đăng nhập</button></p>
-        </div>
-    </div>
-</div>
-
-<!-- CART SIDE PANEL -->
-<aside class="side-panel" id="cartPanel">
-    <div class="panel-head">
-        <div>
-            <span class="eyebrow">GIỎ HÀNG CỦA BẠN</span>
-            <h2>Giỏ hàng <small id="cartPanelCount">(0)</small></h2>
-        </div>
-        <button class="modal-close" id="closeCart">×</button>
-    </div>
-
-    <div class="panel-body" id="cartItems">
-        <div class="empty-state">
-            <div>🛒</div>
-            <h3>Giỏ hàng đang trống</h3>
-            <p>Hãy thêm sản phẩm yêu thích của bạn.</p>
-        </div>
-    </div>
-
-    <div class="cart-footer">
-        <div class="cart-total"><span>Tổng cộng</span><strong id="cartTotal">0₫</strong></div>
-        <button class="btn btn-primary checkout-btn" id="checkoutBtn">Tiến hành thanh toán →</button>
-    </div>
-</aside>
-
-<!-- WISHLIST SIDE PANEL -->
-<aside class="side-panel" id="wishlistPanel">
-    <div class="panel-head">
-        <div>
-            <span class="eyebrow">SẢN PHẨM ĐÃ LƯU</span>
-            <h2>Yêu thích <small id="wishlistPanelCount">(0)</small></h2>
-        </div>
-        <button class="modal-close" id="closeWishlist">×</button>
-    </div>
-
-    <div class="panel-body" id="wishlistItems">
-        <div class="empty-state">
-            <div>♡</div>
-            <h3>Chưa có sản phẩm</h3>
-            <p>Nhấn biểu tượng trái tim để lưu sản phẩm.</p>
-        </div>
-    </div>
-</aside>
-
-<!-- CHECKOUT MODAL -->
-<div class="modal" id="checkoutModal">
-    <div class="modal-box checkout-box">
-        <button class="modal-close" data-close="checkoutModal">×</button>
-        <div class="modal-title">
-            <div class="eyebrow">THANH TOÁN</div>
-            <h2>Hoàn tất đơn hàng.</h2>
-        </div>
-
-        <form id="checkoutForm" class="checkout-form">
-            <div class="form-grid">
-                <div>
-                    <label>Họ và tên</label>
-                    <input type="text" id="checkoutName" placeholder="Nguyễn Văn A" required>
-                </div>
-                <div>
-                    <label>Số điện thoại</label>
-                    <input type="tel" id="checkoutPhone" placeholder="09xxxxxxxx" required>
-                </div>
-            </div>
-
-            <label>Địa chỉ nhận hàng</label>
-            <input type="text" id="checkoutAddress" placeholder="Nhập địa chỉ của bạn" required>
-
-            <label>Phương thức thanh toán</label>
-            <select id="paymentMethod">
-                <option>Thanh toán khi nhận hàng (COD)</option>
-                <option>Chuyển khoản ngân hàng</option>
-                <option>Ví điện tử</option>
-            </select>
-
-            <div class="checkout-summary">
-                <div><span>Tạm tính</span><b id="checkoutSubtotal">0₫</b></div>
-                <div><span>Phí vận chuyển</span><b>Miễn phí</b></div>
-                <div class="checkout-final"><span>Tổng thanh toán</span><strong id="checkoutTotal">0₫</strong></div>
-            </div>
-
-            <button class="btn btn-primary auth-submit" type="submit">Đặt hàng ngay ✓</button>
-        </form>
-    </div>
-</div>
-
-<!-- INTRO MODAL -->
-<div class="modal" id="introModal">
-    <div class="modal-box intro-box">
-        <button class="modal-close" data-close="introModal">×</button>
-        <div class="intro-video">
-            <div class="intro-play">▶</div>
-            <div>
-                <span>HOANGKUN STORE</span>
-                <h2>THE FUTURE OF SHOPPING</h2>
-                <p>Premium • Modern • Interactive</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- QUICK VIEW MODAL -->
-<div class="modal" id="quickViewModal">
-    <div class="modal-box quick-view-box">
-        <button class="modal-close" data-close="quickViewModal">×</button>
-        <div id="quickViewContent"></div>
-    </div>
-</div>
-
-<!-- COMPARE MODAL -->
-<div class="modal" id="compareModal">
-    <div class="modal-box compare-box">
-        <button class="modal-close" data-close="compareModal">×</button>
-
-        <div class="modal-title">
-            <div class="eyebrow">SO SÁNH THÔNG MINH</div>
-            <h2>So sánh sản phẩm.</h2>
-            <p>Chọn 2 sản phẩm để xem sự khác biệt.</p>
-        </div>
-
-        <div class="compare-selects">
-            <select id="compareProduct1"></select>
-            <select id="compareProduct2"></select>
-        </div>
-
-        <button class="btn btn-primary compare-run" id="runCompare">
-            ⚖ So sánh ngay
-        </button>
-
-        <div class="compare-result" id="compareResult">
-            <div class="empty-text">
-                Chọn hai sản phẩm để bắt đầu so sánh.
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- LUCKY WHEEL MODAL -->
-<div class="modal" id="luckyModal">
-    <div class="modal-box lucky-modal-box">
-        <button class="modal-close" data-close="luckyModal">×</button>
-        <div class="lucky-modal-title">
-            <span>🎡</span>
-            <h2>Vòng quay may mắn</h2>
-            <p id="luckyStatus">Nhấn nút để thử vận may!</p>
-        </div>
-        <div class="wheel-stage">
-            <div class="wheel-pointer">▼</div>
-            <div class="lucky-wheel" id="luckyWheel">
-                <div class="wheel-center">QUAY</div>
-                <span class="wheel-text t1">5%</span>
-                <span class="wheel-text t2">10%</span>
-                <span class="wheel-text t3">15%</span>
-                <span class="wheel-text t4">SHIP</span>
-                <span class="wheel-text t5">20K</span>
-                <span class="wheel-text t6">5%</span>
-            </div>
-        </div>
-        <button class="btn btn-primary spin-button" id="spinLuckyWheel">🎡 QUAY NGAY</button>
-    </div>
-</div>
-
-<!-- PROMO MODAL -->
-<div class="modal promo-modal" id="promoModal">
-    <div class="modal-box promo-box">
-        <button class="modal-close" data-close="promoModal">×</button>
-        <div class="promo-glow"></div>
-        <div class="promo-content">
-            <span class="promo-tag">ƯU ĐÃI ĐẶC BIỆT</span>
-            <div class="promo-icon">🎁</div>
-            <h2>Chào mừng bạn đến<br><span>HOANGKUN STORE</span></h2>
-            <p>Nhận ngay voucher giảm giá cho đơn hàng đầu tiên.</p>
-            <div class="promo-code">
-                <b id="welcomeVoucher">WELCOME10</b>
-                <button id="copyWelcomeVoucher">Sao chép</button>
-            </div>
-            <button class="btn btn-primary promo-claim" id="claimPromo">Nhận ưu đãi ngay</button>
-        </div>
-    </div>
-</div>
-
-<!-- PURCHASE POPUP -->
-<div class="purchase-popup" id="purchasePopup">
-    <div class="purchase-avatar">🛍️</div>
-    <div class="purchase-info">
-        <b id="purchaseName">Khách hàng vừa mua sản phẩm</b>
-        <span id="purchaseProduct">Sản phẩm đang được nhiều người quan tâm</span>
-        <small>Vừa xong</small>
-    </div>
-    <button id="closePurchasePopup">×</button>
-</div>
-
-<!-- VIEWER LIVE NOTIFICATION -->
-<div class="viewer-live" id="viewerLive">
-    <span class="live-dot"></span>
-    <b id="viewerCount">128</b> người đang xem cửa hàng
-</div>
-
-<!-- CONFETTI CONTAINER -->
-<div class="confetti-container" id="confettiContainer"></div>
-    
-<!-- TOAST CONTAINER -->
-<div class="toast-container" id="toastContainer"></div>
-
-<!-- MOBILE NAV -->
-<div class="mobile-nav" id="mobileNav">
-    <a href="#home">🏠 Trang chủ</a>
-    <a href="#categories">◈ Danh mục</a>
-    <a href="#products">🛍 Sản phẩm</a>
-    <a href="#sale">⚡ Flash Sale</a>
-    <button class="openAuth">👤 Đăng nhập</button>
-</div>
-
-<!-- BACK TO TOP -->
-<button id="backTop" class="back-top">↑</button>
-
-<!-- ================= PREMIUM STORE FEATURES ================= -->
-
-<div class="floating-tools">
-    <button class="floating-chat" id="chatBtn" title="Chat hỗ trợ">
-        💬
-        <span class="floating-dot"></span>
-    </button>
-    <button class="floating-notify" id="notifyBtn" title="Thông báo">
-        🔔
-        <span class="notify-number" id="notifyNumber">3</span>
-    </button>
-</div>
-
-<!-- ACCOUNT SIDE PANEL -->
-<div class="side-panel account-panel" id="accountPanel">
-    <div class="panel-head">
-        <span class="eyebrow">TÀI KHOẢN</span>
-        <h2 id="accountTitle">Tài khoản của bạn</h2>
-        <button class="modal-close" id="closeAccount">×</button>
-    </div>
-
-    <div class="panel-body account-body" id="accountBody">
-        <!-- JavaScript render -->
-    </div>
-</div>
-
-<!-- NOTIFICATION SIDE PANEL -->
-<div class="side-panel notify-panel" id="notifyPanel">
-    <div class="panel-head">
-        <span class="eyebrow">HOANGKUN STORE</span>
-        <h2>Thông báo <small id="notifyPanelCount">(3)</small></h2>
-        <button class="modal-close" id="closeNotify">×</button>
-    </div>
-
-    <div class="panel-body notification-list" id="notificationList">
-        <div class="notification-item unread">
-            <div class="notification-icon">🎉</div>
-            <div>
-                <b>Chào mừng đến HOANGKUN STORE</b>
-                <p>Khám phá hàng trăm sản phẩm công nghệ mới nhất.</p>
-                <small>Vừa xong</small>
-            </div>
-        </div>
-
-        <div class="notification-item unread">
-            <div class="notification-icon">🔥</div>
-            <div>
-                <b>FLASH SALE đang diễn ra</b>
-                <p>Ưu đãi đặc biệt dành cho các sản phẩm được chọn.</p>
-                <small>2 phút trước</small>
-            </div>
-        </div>
-
-        <div class="notification-item unread">
-            <div class="notification-icon">🎁</div>
-            <div>
-                <b>Voucher cho thành viên mới</b>
-                <p>Đăng nhập để nhận ưu đãi dành riêng cho bạn.</p>
-                <small>10 phút trước</small>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- CHAT BOX -->
-<div class="chat-box" id="chatBox">
-    <div class="chat-head">
-        <div class="chat-agent">
-            <div class="agent-avatar">K</div>
-            <div>
-                <b>HOANGKUN Assistant</b>
-                <span><i></i> Đang hoạt động</span>
-            </div>
-        </div>
-        <button id="closeChat">×</button>
-    </div>
-
-    <div class="chat-messages" id="chatMessages">
-        <div class="message bot">
-            <div class="message-avatar">K</div>
-            <div class="message-content">
-                Xin chào 👋 Tôi có thể giúp gì cho bạn?
-            </div>
-        </div>
-    </div>
-
-    <div class="chat-quick">
-        <button data-chat="Tôi muốn xem sản phẩm">Sản phẩm</button>
-        <button data-chat="Có khuyến mãi gì không?">Khuyến mãi</button>
-        <button data-chat="Tôi cần hỗ trợ đơn hàng">Đơn hàng</button>
-    </div>
-
-    <form class="chat-input" id="chatForm">
-        <input type="text" id="chatInput" placeholder="Nhập tin nhắn...">
-        <button type="submit">➤</button>
-    </form>
-</div>
-
-<script src="script.js"></script>
+loadData();
+</script>
 </body>
 </html>
